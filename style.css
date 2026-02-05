@@ -1,0 +1,255 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background: #0b1118;
+  color: #f2f6ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #162436, #070b11 70%);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 20px;
+  background: rgba(14, 22, 33, 0.9);
+  border-radius: 16px;
+  border: 1px solid rgba(98, 125, 170, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+}
+
+header p {
+  margin: 0;
+  color: #b7c5da;
+}
+
+.status {
+  display: grid;
+  gap: 8px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.status .label {
+  color: #7f93b3;
+  display: block;
+  font-size: 0.75rem;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.panel {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(11, 18, 26, 0.85);
+  border: 1px solid rgba(86, 110, 150, 0.2);
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #d6e1f5;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hud-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(18, 29, 44, 0.8);
+  border: 1px solid rgba(89, 121, 173, 0.2);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.hud-item .label {
+  font-size: 0.75rem;
+  color: #95a7c6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.hud-item .unit {
+  font-size: 0.75rem;
+  color: #9db2d3;
+}
+
+.controls {
+  display: grid;
+  gap: 16px;
+}
+
+.control-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c7d4ee;
+  font-weight: 600;
+}
+
+.control-group input[type="range"] {
+  width: 100%;
+}
+
+.tick-labels {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  font-size: 0.7rem;
+  margin-top: 6px;
+  color: #92a7c8;
+  text-align: center;
+}
+
+.control-group:nth-child(2) .tick-labels {
+  grid-template-columns: repeat(9, 1fr);
+}
+
+.metrics {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.metrics .label {
+  color: #8fa5c4;
+  margin-right: 8px;
+  font-size: 0.8rem;
+}
+
+.timetable {
+  display: grid;
+  gap: 10px;
+}
+
+.timetable-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(18, 30, 46, 0.8);
+  font-size: 0.85rem;
+  border: 1px solid rgba(88, 115, 150, 0.2);
+}
+
+.timetable-row.active {
+  border-color: rgba(122, 186, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(122, 186, 255, 0.3);
+}
+
+.score {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.score .label {
+  color: #9ab0d2;
+  margin-right: 8px;
+}
+
+.route {
+  display: grid;
+  gap: 16px;
+}
+
+.route-track {
+  position: relative;
+  height: 80px;
+  background: linear-gradient(90deg, rgba(60, 83, 120, 0.2), rgba(15, 25, 38, 0.2));
+  border-radius: 999px;
+  border: 1px solid rgba(87, 110, 146, 0.3);
+  overflow: hidden;
+}
+
+.train {
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 20px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f5f5f5, #91b7ff);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(130, 160, 220, 0.7);
+}
+
+.stations {
+  position: absolute;
+  inset: 0;
+}
+
+.station-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a4b63;
+  transform: translate(-50%, -50%);
+  border: 2px solid #9eb4d5;
+}
+
+.station-label {
+  position: absolute;
+  top: 60%;
+  transform: translate(-50%, 0);
+  font-size: 0.7rem;
+  color: #9bb3d9;
+  white-space: nowrap;
+}
+
+.tip {
+  background: rgba(17, 28, 43, 0.7);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #b5c9e8;
+  font-size: 0.85rem;
+  border: 1px solid rgba(83, 108, 146, 0.25);
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .status {
+    text-align: left;
+  }
+}
