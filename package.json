@@ -1,0 +1,9 @@
+{
+  "name": "realistic-train-driving-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-page realistic train driving simulation.",
+  "scripts": {
+    "test": "node scripts/validate-assets.js"
+  }
+}
